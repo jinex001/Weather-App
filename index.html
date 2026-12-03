@@ -461,7 +461,7 @@
   @keyframes dc-drift { from { transform: translate(-10px, 8px) scale(.8); } to { transform: translate(0, 8px) scale(.8); } }
   @keyframes dc-drop { from { transform: translate(0, -6px); opacity: 0; } 20% { opacity: 1; } to { transform: translate(-3px, 8px); opacity: 0; } }
   @keyframes dc-flake { 0% { transform: translate(0, -8px); opacity: 0; } 20% { opacity: 1; } 50% { transform: translate(2px, 3px); } 100% { transform: translate(-2px, 14px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .dc-rays, .dc-sun, .dc-drift, .dc-drop path, .dc-flake circle { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .dc-rays, .dc-sun, .dc-drift, .dc-drop path, .dc-flake circle, .dc-ic .art-bolt { animation: none; } }
   .mo { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 24px; text-align: center; }
   .mo-w { font-size: 11px; font-weight: 600; padding-bottom: 6px; }
   .mo-d { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0; border-radius: 14px; min-height: 66px; }
@@ -1277,7 +1277,7 @@
 
   // Shown in the status line so it is easy to tell whether the phone runs the latest version
   var VERSION = "0.5";
-  var BUILD = "b262";
+  var BUILD = "b263";
 
   // ── Today's Look: outfit sheet behind the feels-like block ──
   // Profile (gender f/m/x, age u35/35/60, style run/street/minimal, baby y/n) lives only in localStorage.
@@ -2703,6 +2703,9 @@
       '<path d="M58 44l-1.5 4" style="animation-delay:.75s"/></g>' + cl + "</svg>";
     if (isShower(c)) return o + '<circle class="dc-sun" style="transform-origin:62px 12px" cx="62" cy="12" r="8" fill="#E8621C"/><g class="dc-drop" stroke="#4F5D6B" stroke-width="3" stroke-linecap="round"><path d="M26 44l-3 8"/>' +
       '<path d="M40 44l-3 8" style="animation-delay:.3s"/><path d="M54 44l-3 8" style="animation-delay:.6s"/></g>' + cl + "</svg>";
+    // b263: thunderstorm (95–99) — the same yellow bolt as the big picture (b260), from the cloud's underside, flashing twice every 4 s
+    if (c >= 95) return o + '<path class="art-bolt" d="M46 30L37 45h6l-5 13 13-18h-6l5-10z" fill="#F2C14E"/><g class="dc-drop" stroke="#4F5D6B" stroke-width="3" stroke-linecap="round"><path d="M26 44l-3 8"/>' +
+      '<path d="M60 44l-3 8" style="animation-delay:.45s"/></g>' + cl + "</svg>";
     if (isRain(c)) return o + '<g class="dc-drop" stroke="#4F5D6B" stroke-width="3" stroke-linecap="round"><path d="M26 44l-3 8"/>' +
       '<path d="M40 44l-3 8" style="animation-delay:.3s"/><path d="M54 44l-3 8" style="animation-delay:.6s"/></g>' + cl + "</svg>";
     if (c >= 3) return o + '<path d="' + DC_CL + '" fill="#958E81" transform="translate(4 -4)"/><path class="dc-drift" d="' + DC_CL + '" fill="#C9C2B6"/></svg>';
