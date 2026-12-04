@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@500;600;700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  /* 시안(2026-12-04): 홈 오늘의 룩 겹친 카드(b252)에 사용자 사진 + 좋아요, 하단 메뉴 설정 옆 카메라 탭.
+  /* 시안(2026-12-04): 홈 오늘의 룩 겹친 카드(b252)에 사용자 사진 + 좋아요, 오른쪽 아래 카메라 플로팅 버튼.
      서버 없음: 올린 사진은 이 기기 메모리에만(새로고침하면 사라짐). 사용자 사진 카드는 에디토리얼 사진을 대역으로 씀. */
   :root {
     --bg: #959B9E; --fg: #141414; --display: "Anton", sans-serif;
@@ -97,13 +97,20 @@
   .dots span.on { opacity: 1; }
   .empty { text-align: center; padding: 70px 20px; font-size: 14px; font-weight: 600; opacity: .7; }
 
-  /* 하단 메뉴: 설정 옆에 카메라 */
+  /* 하단 메뉴 (카메라 없음, 5칸 그대로) */
   .tabbar { position: fixed; z-index: 9; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 12px); display: flex; gap: 2px; padding: 5px; border-radius: 34px;
-    width: min(calc(100% - 32px), 380px); transform: translateX(-50%); color: #141414; }
+    width: min(calc(100% - 32px), 336px); transform: translateX(-50%); color: #141414; }
   .tabbar button { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 11px 4px; border: 0; border-radius: 28px; background: none; color: inherit; cursor: pointer; }
   .tabbar button.on { background: #141414; color: #fff; }
   .tabbar svg { width: 24px; height: 24px; fill: currentColor; }
-  .tabbar .cam.hint::after { content: ""; position: absolute; inset: 3px; border-radius: 26px; border: 2px solid #141414; animation: hint 1.6s ease-out 3; pointer-events: none; }
+  /* 카메라 = 오른쪽 아래 플로팅 버튼, 하단 메뉴 바로 위에 항상 떠 있음 (스크롤해도 그대로) */
+  .fab { position: fixed; z-index: 10; right: max(16px, calc((100vw - 480px) / 2 + 16px)); bottom: calc(env(safe-area-inset-bottom) + 12px + 56px + 14px);
+    width: 60px; height: 60px; border: 0; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center;
+    background: #141414; color: #fff; cursor: pointer; box-shadow: 0 0 2px rgba(0,0,0,.08), 0 0 24px rgba(0,0,0,.18); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+  .fab:active { transform: scale(.92); }
+  .fab svg { width: 28px; height: 28px; fill: currentColor; }
+  .fab.hint::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #141414; animation: hint 1.6s ease-out 3; pointer-events: none; }
+  .app { padding-bottom: calc(env(safe-area-inset-bottom) + 190px); }
   @keyframes hint { from { opacity: .8; transform: scale(.9); } to { opacity: 0; transform: scale(1.25); } }
 
   /* 시트 (공통 글라스) */
@@ -149,7 +156,7 @@
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .proto { position: fixed; top: calc(env(safe-area-inset-top) + 6px); left: 50%; transform: translateX(-50%); z-index: 50; font-size: 10px; font-weight: 700; letter-spacing: .06em;
     background: #141414; color: #fff; border-radius: 10px; padding: 3px 8px; opacity: .7; pointer-events: none; }
-  @media (prefers-reduced-motion: reduce) { .art .dr, .burst.go, .like.pop svg, .tabbar .cam.hint::after { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .art .dr, .burst.go, .like.pop svg, .fab.hint::after { animation: none; } }
 </style>
 </head>
 <body>
@@ -189,10 +196,12 @@
   <button type="button" class="on" aria-label="홈"><svg viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg></button>
   <button type="button" aria-label="시간"><svg viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg></button>
   <button type="button" aria-label="캘린더"><svg viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></svg></button>
-  <button type="button" class="cam hint" id="cam" aria-label="내 룩 올리기"><svg viewBox="0 0 256 256"><path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/></svg></button>
   <button type="button" aria-label="설정"><svg viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"/></svg></button>
   <button type="button" aria-label="알림"><svg viewBox="0 0 256 256"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></svg></button>
 </nav>
+
+<!-- 카메라: 오른쪽 아래 항상 떠 있는 버튼 -->
+<button type="button" class="fab hint" id="cam" aria-label="내 룩 올리기"><svg viewBox="0 0 256 256"><path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/></svg></button>
 
 <!-- 카메라 시트 -->
 <div class="shade" id="shade" hidden></div>
