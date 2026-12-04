@@ -103,10 +103,10 @@
   .tabbar button { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 11px 4px; border: 0; border-radius: 28px; background: none; color: inherit; cursor: pointer; }
   .tabbar button.on { background: #141414; color: #fff; }
   .tabbar svg { width: 24px; height: 24px; fill: currentColor; }
-  /* 카메라 = 오른쪽 아래 플로팅 버튼, 하단 메뉴 바로 위에 항상 떠 있음 (스크롤해도 그대로) */
+  /* 올리기(+) = 오른쪽 아래 플로팅 버튼, 공통 글라스, 하단 메뉴 바로 위에 항상 떠 있음 (스크롤해도 그대로) */
   .fab { position: fixed; z-index: 10; right: max(16px, calc((100vw - 480px) / 2 + 16px)); bottom: calc(env(safe-area-inset-bottom) + 12px + 56px + 14px);
     width: 60px; height: 60px; border: 0; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center;
-    background: #141414; color: #fff; cursor: pointer; box-shadow: 0 0 2px rgba(0,0,0,.08), 0 0 24px rgba(0,0,0,.18); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+    color: #141414; cursor: pointer; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
   .fab:active { transform: scale(.92); }
   .fab svg { width: 28px; height: 28px; fill: currentColor; }
   .fab.hint::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #141414; animation: hint 1.6s ease-out 3; pointer-events: none; }
@@ -200,8 +200,8 @@
   <button type="button" aria-label="알림"><svg viewBox="0 0 256 256"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></svg></button>
 </nav>
 
-<!-- 카메라: 오른쪽 아래 항상 떠 있는 버튼 -->
-<button type="button" class="fab hint" id="cam" aria-label="내 룩 올리기"><svg viewBox="0 0 256 256"><path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/></svg></button>
+<!-- 올리기(+): 오른쪽 아래 항상 떠 있는 버튼 -->
+<button type="button" class="fab glass hint" id="cam" aria-label="내 룩 올리기"><svg viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></button>
 
 <!-- 카메라 시트 -->
 <div class="shade" id="shade" hidden></div>
