@@ -212,6 +212,69 @@
   .hl-rain { margin-top: 10px; font-size: 15px; font-weight: 700; line-height: 1.45; }
   .hl-rain span { display: block; font-size: 13px; font-weight: 600; opacity: .7; word-break: keep-all; }
   .hl .dc-dots { margin-top: 18px; }
+  /* b264: social on the look stack (user, from proto/home-social.html). Every card has a glass heart at its bottom right
+     (front card only; double-tap the front card likes too). Photos the user posts with the floating + button come first,
+     marked "Me" at the top left; editorial cards say UOWA PICK. No server yet: posts and likes stay on this phone, today only. */
+  .hl-who { position: absolute; left: 12px; top: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 16px;
+    font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #141414; pointer-events: none; }
+  .hl-like { position: absolute; right: 12px; bottom: 12px; z-index: 1; width: 44px; height: 44px; border: 0; border-radius: 22px; padding: 0; display: flex; align-items: center; justify-content: center;
+    color: #141414; cursor: pointer; transition: opacity .2s; }
+  .hl-like svg { width: 22px; height: 22px; fill: currentColor; }
+  .hl-like .f { display: none; color: #D94448; }
+  .hl-like.on .o { display: none; }
+  .hl-like.on .f { display: block; }
+  .hl-like.pop svg { animation: hl-pop .35s cubic-bezier(.2,.8,.2,1); }
+  @keyframes hl-pop { 40% { transform: scale(1.35); } }
+  .hl-burst { position: absolute; left: 50%; top: 50%; z-index: 1; width: 96px; height: 96px; margin: -48px 0 0 -48px; fill: #fff; pointer-events: none; opacity: 0; filter: drop-shadow(0 0 12px rgba(0,0,0,.25)); }
+  .hl-burst.go { animation: hl-burst .7s ease-out; }
+  @keyframes hl-burst { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: 1; transform: scale(1.1); } 60% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.05); } }
+  .hl-mine[hidden] { display: none; }
+  .hl-mine { transition: opacity .18s; }
+  .hl-mine.out { opacity: 0; }
+  .hl-mine .k { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+  .hl-mine .cap { font-size: 22px; font-weight: 700; line-height: 1.25; margin-top: 6px; word-break: keep-all; }
+  .hl-mine .meta { margin-top: 8px; font-size: 13px; font-weight: 600; opacity: .75; }
+  .hl-mine .meta i { display: inline-block; width: 5px; height: 1.1em; vertical-align: -2px; margin-right: 6px; }
+  /* the floating + (always at the bottom right, above the menu, common glass) */
+  .fab { position: fixed; z-index: 9; right: max(16px, calc((100vw - 480px) / 2 + 16px)); bottom: calc(env(safe-area-inset-bottom) + 82px);
+    width: 60px; height: 60px; border: 0; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; color: #141414; cursor: pointer;
+    transition: transform .2s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+  .fab:active { transform: scale(.92); }
+  .fab svg { width: 28px; height: 28px; fill: currentColor; }
+  body.look-open .fab { opacity: 0; pointer-events: none; }
+  .p-h { font-size: 20px; font-weight: 700; margin: 10px 0 4px; }
+  .p-p { font-size: 13px; font-weight: 500; opacity: .7; line-height: 1.45; word-break: keep-all; }
+  .p-opts { margin-top: 18px; display: grid; gap: 10px; }
+  .p-opt { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; border: 0; border-radius: 20px; background: rgba(255,255,255,.55); font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .p-opt svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
+  .p-opt b { display: block; font-size: 16px; }
+  .p-opt small { display: block; font-size: 12px; font-weight: 500; opacity: .65; margin-top: 2px; }
+  .p-opt.del { color: #D94448; }
+  /* the post editor: full screen, like the share editor */
+  .pe { position: fixed; inset: 0; z-index: 40; background: #141414; color: #fff; overflow-y: auto; padding: calc(env(safe-area-inset-top) + 10px) 20px calc(env(safe-area-inset-bottom) + 20px); }
+  .pe[hidden] { display: none; }
+  .pe-top, .pe-body { max-width: 440px; margin: 0 auto; }
+  .pe-top { display: flex; align-items: center; justify-content: space-between; }
+  .pe-top button { border: 0; background: rgba(255,255,255,.12); color: #fff; height: 40px; min-width: 40px; border-radius: 20px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .pe-top .x { font-size: 22px; padding: 0; }
+  .pe-prev { position: relative; width: 72%; margin: 14px auto 0; aspect-ratio: 2 / 3; border-radius: 22px; overflow: hidden; background: #333; touch-action: none; }
+  .pe-prev img { position: absolute; max-width: none; user-select: none; -webkit-user-drag: none; }
+  .pe-prev span { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 11px; font-weight: 600; text-shadow: 0 0 4px rgba(0,0,0,.6); pointer-events: none; }
+  .pe-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+  .pe-chips span { height: 28px; padding: 0 11px; border-radius: 14px; background: rgba(255,255,255,.12); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+  .pe-chips i { display: inline-block; width: 4px; height: 12px; }
+  .pe-k { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin: 20px 0 8px; }
+  .pe .f-seg { background: rgba(255,255,255,.1); }
+  .pe .f-seg button { color: #fff; }
+  .pe .f-seg button.on { background: #fff; color: #141414; }
+  .pe textarea { width: 100%; border: 0; border-radius: 16px; background: rgba(255,255,255,.1); color: #fff; font: inherit; font-size: 15px; font-weight: 600; padding: 12px 14px; resize: none; }
+  .pe textarea::placeholder { color: rgba(255,255,255,.5); }
+  .pe-go { display: block; width: 100%; margin-top: 18px; height: 52px; border: 0; border-radius: 26px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .pe-fine { font-size: 11px; font-weight: 500; opacity: .55; line-height: 1.5; margin-top: 12px; text-align: center; word-break: keep-all; }
+  .p-toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 160px); transform: translate(-50%, 20px); z-index: 45; background: #141414; color: #fff;
+    padding: 10px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap; }
+  .p-toast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { .hl-burst.go, .hl-like.pop svg { animation: none; } }
   /* b152: first time only (no clothing style yet), ABOUT YOU takes the Today's Look spot: headline, the ask (no band bar —
      that bar belongs to the look's summary once picked), then Sport · Street · Minimal as background-free cuts. The same
      three tiles change it in Settings > Clothing style */
@@ -653,6 +716,10 @@
 </head>
 <body data-state="sun">
 <div class="fshade" id="fshade" hidden></div>
+<button type="button" class="fab glass" id="fab"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></button>
+<div class="pe" id="pe" hidden role="dialog" aria-modal="true"></div>
+<div class="p-toast" id="p-toast" role="status"></div>
+<input type="file" id="p-cam" accept="image/*" capture="environment" hidden><input type="file" id="p-lib" accept="image/*" hidden>
 <section class="fsheet glass" id="fsheet" role="dialog" aria-modal="true" hidden></section>
 <section class="sh-ed" id="sh-ed" role="dialog" aria-modal="true" hidden>
   <div class="sh-ed-top"><button type="button" class="sh-x" id="sh-ed-x" aria-label="Close">&times;</button><button type="button" id="sh-ed-swap"></button></div>
@@ -680,7 +747,7 @@
   <div class="hl" id="hl" hidden>
     <div class="hl-head"><span class="hl-h" id="hl-h"></span><button type="button" class="hl-flt" id="hl-flt"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg></button></div>
     <div class="hl-rail" id="hl-rail"></div>
-    <div class="hl-under" id="hl-under"><div class="hl-title" id="hl-title"></div><div class="hl-rain" id="hl-rain" hidden></div></div>
+    <div class="hl-under" id="hl-under"><div class="hl-title" id="hl-title"></div><div class="hl-mine" id="hl-mine" hidden></div><div class="hl-rain" id="hl-rain" hidden></div></div>
     <div class="dc-dots" id="hl-dots" aria-hidden="true"></div>
   </div>
   <div class="about" id="about" hidden></div>
@@ -1277,7 +1344,7 @@
 
   // Shown in the status line so it is easy to tell whether the phone runs the latest version
   var VERSION = "0.5";
-  var BUILD = "b263";
+  var BUILD = "b264";
 
   // ── Today's Look: outfit sheet behind the feels-like block ──
   // Profile (gender f/m/x, age u35/35/60, style run/street/minimal, baby y/n) lives only in localStorage.
@@ -1818,7 +1885,7 @@
   // Only the looks of the clothing style picked in ABOUT YOU or the filter, for the picked audience: up to eight
   // (lookPool's best fits, shuffled by lookSeed, so the three in view at first are random). Kids have no looks yet and a
   // style with nothing made for today's weather shows the same: three "coming soon" cards.
-  var homeLooks = [], hlShown = -1, hlN = 0, hlHeld = false, hlIdle;
+  var homeLooks = [], hlItems = [], hlShown = -1, hlN = 0, hlHeld = false, hlIdle;
   function paintHome(v, prof) {
     var soon = null;
     if (prof.gender === "k") { homeLooks = []; soon = "Kids"; }
@@ -1826,10 +1893,20 @@
       var list = lookPool(v, lookPhotos(v, prof), 8);
       if (list[0] && list[0].soon) { homeLooks = []; soon = list[0].soon; } else homeLooks = list;
     }
-    var cards = homeLooks.length ? homeLooks.map(function (e, k) {
-      return '<button type="button" class="hl-card" data-k="' + k + '" aria-label="' + esc(homeTitle(e)) + '"><span class="hl-in">' +
-        (e.o.image ? '<img alt="" src="' + e.o.image + '"' + (k < 2 || k === homeLooks.length - 1 ? "" : ' loading="lazy"') + ">" : "") + "</span></button>";
-    }) : [0, 1, 2].map(function (k) { return '<button type="button" class="hl-card" data-k="' + k + '"><span class="hl-in">' + soonHtml(soon, v.code) + "</span></button>"; });
+    // b264: the user's own photos from today first, then the looks (or three "coming soon" cards)
+    hlItems = postsToday().map(function (q) { return { mine: q }; })
+      .concat(homeLooks.length ? homeLooks.map(function (e) { return { e: e }; }) : [0, 1, 2].map(function () { return { soon: 1 }; }));
+    var likes = load("wx-likes") || {};
+    var cards = hlItems.map(function (it, k) {
+      var id = itemId(it), lazy = k < 2 || k === hlItems.length - 1 ? "" : ' loading="lazy"';
+      var body = it.soon ? soonHtml(soon, v.code)
+        : (it.mine ? '<img alt="" src="' + it.mine.img + '">' + '<span class="hl-who glass">' + esc(PS.me) + "</span>"
+          : (it.e.o.image ? '<img alt="" src="' + it.e.o.image + '"' + lazy + ">" : "") + '<span class="hl-who glass">UOWA PICK</span>') +
+          '<svg class="hl-burst" viewBox="0 0 256 256" aria-hidden="true">' + HEART[1] + "</svg>" +
+          '<span class="hl-like glass' + (likes[id] ? " on" : "") + '" role="button" aria-pressed="' + !!likes[id] + '" aria-label="' + esc(PS.like) + '">' +
+          '<svg class="o" viewBox="0 0 256 256" aria-hidden="true">' + HEART[0] + '</svg><svg class="f" viewBox="0 0 256 256" aria-hidden="true">' + HEART[1] + "</svg></span>";
+      return '<button type="button" class="hl-card" data-k="' + k + '" aria-label="' + esc(it.mine ? PS.me : it.e ? homeTitle(it.e) : soon + " looks") + '"><span class="hl-in">' + body + "</span></button>";
+    });
     hlN = cards.length;
     // three times over (copies out of the tab order and hidden from screen readers), the middle set first in view
     var copy = cards.map(function (h) { return h.replace('<button type="button" class="hl-card"', '<button type="button" class="hl-card" tabindex="-1" aria-hidden="true"'); });
@@ -1872,6 +1949,7 @@
       el.style.zIndex = 100 - Math.round(a * 10);
       inn.style.setProperty("--dim", Math.min(.06 * a, .14).toFixed(3));
       inn.style.opacity = a > 2.4 ? Math.max(0, 1 - (a - 2.4) * 2).toFixed(2) : "";
+      var lk = inn.querySelector(".hl-like"); if (lk) lk.style.opacity = a < .5 ? "" : "0";
       if (a < best) { best = a; at = k; }
     });
     var front = hlN ? at % hlN : 0;
@@ -1879,10 +1957,11 @@
     // the title block takes the front card's width and left edge (the row runs edge to edge, the block sits inside 24px)
     var u = $("hl-under"); u.style.width = w + "px"; u.style.marginLeft = ((rail.clientWidth - w) / 2 - 24) + "px";
     if (front !== hlShown) {
-      var el = $("hl-title"), e = homeLooks[front], t = e ? homeTitle(e) : (rail.dataset.soon || "") + " looks", first = hlShown < 0;
+      var el = $("hl-title"), it = hlItems[front] || {}, t = it.e ? homeTitle(it.e) : (rail.dataset.soon || "") + " looks", first = hlShown < 0;
       hlShown = front;
-      if (first) twoLines(el, t);
-      else { el.classList.add("out"); setTimeout(function () { twoLines(el, t); el.classList.remove("out"); }, 180); }
+      var put = function () { $("hl-mine").hidden = !it.mine; el.hidden = !!it.mine; if (it.mine) $("hl-mine").innerHTML = mineUnder(it.mine); else twoLines(el, t); };
+      if (first) put();
+      else { el.classList.add("out"); $("hl-mine").classList.add("out"); setTimeout(function () { put(); el.classList.remove("out"); $("hl-mine").classList.remove("out"); }, 180); }
     }
     return at;
   }
@@ -1903,11 +1982,154 @@
       var b = e.target.closest(".hl-card"); if (!b) return;
       var k = [].indexOf.call(rail.children, b);
       if (k !== hlStack()) { rail.scrollTo({ left: b.offsetLeft + b.offsetWidth / 2 - rail.clientWidth / 2, behavior: "smooth" }); return; }
-      var h = homeLooks[+b.dataset.k];
-      if (!h || !lastView) return;
-      openLook(Object.assign({}, lastView, { mast: "Today's Look", style: h.o.style, pick: { o: h.o } }));
+      var it = hlItems[+b.dataset.k]; if (!it) return;
+      if (e.target.closest(".hl-like")) { setLike(+b.dataset.k, !e.target.closest(".hl-like").classList.contains("on")); return; }
+      // b264: a second tap within 300 ms likes the front card (heart burst); one tap opens it as before
+      var now = Date.now();
+      if (!it.soon && now - hlTap < 300) {
+        clearTimeout(hlTapT); hlTap = 0; setLike(+b.dataset.k, true);
+        var bu = b.querySelector(".hl-burst"); if (bu) { bu.classList.remove("go"); void bu.offsetWidth; bu.classList.add("go"); }
+        return;
+      }
+      hlTap = now; clearTimeout(hlTapT);
+      hlTapT = setTimeout(function () {
+        if (it.mine) { openPost(null, it.mine); return; }
+        var h = it.e;
+        if (!h || !lastView) return;
+        openLook(Object.assign({}, lastView, { mast: "Today's Look", style: h.o.style, pick: { o: h.o } }));
+      }, it.soon ? 0 : 300);
     });
   })();
+
+  // ── b264: social on the look stack — likes and the user's own photos (proto/home-social.html, user 2026-12-04) ──
+  // No server yet: a post (720×1080 JPEG, cropped 2:3 on the phone) and the likes are kept in localStorage on this phone
+  // only, today's posts only (older days are dropped). Nobody else sees them until there is a backend.
+  var PS = {
+    en: { me: "Me", like: "Like", add: "Post my look", h: "Post today's look", p: "Your photo joins the home cards with today's weather ({w}) added.",
+      cam: "Take photo", camS: "Mirror selfie or full length", lib: "Choose from library", libS: "A photo from today", del: "Delete this photo", delS: "Removes it from this phone",
+      swap: "Other photo", drag: "Drag to frame", style: "Style", felt: "How did today's outfit do?", cold: "Too cold", ok: "Just right", hot: "Too warm",
+      cap: "One line (optional)", ph: "e.g. one scarf got me through", go: "Post", fine: "For now your photo stays on this phone and shows only today. Not your face? Shoot from the neck down.",
+      done: "Posted to today's cards", full: "Not enough space on this phone", mine: "My look", now: "just now" },
+    de: { me: "Ich", like: "Gefällt mir", add: "Meinen Look posten", h: "Heutigen Look posten", p: "Dein Foto kommt zu den Karten auf dem Start, das Wetter von heute ({w}) wird dazugeschrieben.",
+      cam: "Foto aufnehmen", camS: "Spiegel-Selfie oder Ganzkörper", lib: "Aus der Mediathek", libS: "Ein Foto von heute", del: "Foto löschen", delS: "Entfernt es von diesem Telefon",
+      swap: "Anderes Foto", drag: "Zum Zuschneiden ziehen", style: "Stil", felt: "Wie passte dein Outfit zum Wetter?", cold: "Zu kalt", ok: "Genau richtig", hot: "Zu warm",
+      cap: "Eine Zeile (optional)", ph: "z. B. Ein Schal hat gereicht", go: "Posten", fine: "Vorerst bleibt dein Foto auf diesem Telefon und ist nur heute zu sehen. Ohne Gesicht? Einfach ab dem Hals fotografieren.",
+      done: "Zu den heutigen Karten gepostet", full: "Zu wenig Speicher auf dem Telefon", mine: "Mein Look", now: "gerade eben" },
+    ko: { me: "나", like: "좋아요", add: "내 룩 올리기", h: "오늘 내 룩 올리기", p: "홈 카드에 같이 보여요. 오늘 날씨({w})는 자동으로 붙어요.",
+      cam: "사진 찍기", camS: "거울 셀카 · 전신 사진", lib: "라이브러리에서 고르기", libS: "오늘 찍은 사진", del: "이 사진 지우기", delS: "이 폰에서 지워요",
+      swap: "다른 사진", drag: "끌어서 위치 맞추기", style: "스타일", felt: "오늘 옷, 날씨에 어땠어?", cold: "추웠어", ok: "딱 좋았어", hot: "더웠어",
+      cap: "한 줄 (선택)", ph: "예: 머플러 하나로 버틴 날", go: "올리기", fine: "지금은 사진이 이 폰에만 저장되고 오늘 하루만 보여요. 얼굴이 싫으면 목 아래만 찍어도 돼요.",
+      done: "올렸어요 · 오늘 카드에 보여요", full: "폰 저장 공간이 부족해요", mine: "내 룩", now: "방금" }
+  }[LANG];
+  var HEART = ['<path d="M178,32c-20.65,0-38.73,8.88-50,23.89C116.73,40.88,98.65,32,78,32A62.07,62.07,0,0,0,16,94c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,220.66,240,164,240,94A62.07,62.07,0,0,0,178,32ZM128,206.8C109.74,196.16,32,147.69,32,94A46.06,46.06,0,0,1,78,48c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,147.61,146.24,196.15,128,206.8Z"/>',
+    '<path d="M240,94c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,220.66,16,164,16,94A62.07,62.07,0,0,1,78,32c20.65,0,38.73,8.88,50,23.89C139.27,40.88,157.35,32,178,32A62.07,62.07,0,0,1,240,94Z"/>'];
+  var FELT_C = { cold: "#378FE4", ok: "#79C66C", hot: "#F38B3D" };
+  var hlTap = 0, hlTapT;
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function postsToday() {
+    var all = load("wx-posts") || [], k = dayKey(), keep = all.filter(function (q) { return q.day === k; });
+    if (keep.length !== all.length) store("wx-posts", keep);
+    return keep;
+  }
+  function itemId(it) { return it.mine ? "p:" + it.mine.id : it.e ? "l:" + it.e.o.id : ""; }
+  function mineUnder(q) {
+    var t = new Date(q.at), ago = Date.now() - q.at < 120000 ? PS.now : new Intl.DateTimeFormat(LOCALE, { hour: "numeric", minute: "2-digit" }).format(t);
+    return '<div class="k">' + esc(PS.mine + (q.city ? " · " + q.city : "") + " · " + ago) + "</div>" +
+      '<div class="cap">' + esc(q.cap || STYLE_NAME[q.style] || PS.mine) + "</div>" +
+      '<div class="meta"><i style="background:' + (FELT_C[q.felt] || "#79C66C") + '"></i>' + esc((q.f != null ? q.f + "° · " : "") + PS[q.felt || "ok"]) + "</div>";
+  }
+  function setLike(k, on) {
+    var it = hlItems[k], id = it && itemId(it); if (!id) return;
+    var likes = load("wx-likes") || {}; if (on) likes[id] = 1; else delete likes[id]; store("wx-likes", likes);
+    [].forEach.call($("hl-rail").querySelectorAll('.hl-card[data-k="' + k + '"] .hl-like'), function (b) {
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+      b.classList.remove("pop"); void b.offsetWidth; if (on) b.classList.add("pop");
+    });
+  }
+  function pToast(t) { var el = $("p-toast"); el.textContent = t; el.classList.add("on"); clearTimeout(pToast.t); pToast.t = setTimeout(function () { el.classList.remove("on"); }, 2400); }
+  function weatherLine() { var S = shareCtx; return S ? (S.city ? S.city + " · " : "") + S.cond + " " + S.t + "° · " + S.bandName + " " + S.f + "°" : ""; }
+  // the + sheet (the filter's glass sheet): take a photo / choose one; on one of your own cards: delete it
+  function openPost(e, mine) {
+    var I = function (d) { return '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    var CAM = "M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z";
+    var IMG = "M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z";
+    var TRASH = "M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z";
+    var opt = function (id, ic, b, s, cls) { return '<button type="button" class="p-opt' + (cls || "") + '" id="' + id + '">' + I(ic) + "<span><b>" + esc(b) + "</b><small>" + esc(s) + "</small></span></button>"; };
+    $("fsheet").classList.remove("share");
+    $("fsheet").innerHTML = '<button type="button" class="f-bar" id="f-close" aria-label="Close"></button>' +
+      (mine ? '<div class="p-h">' + esc(PS.mine) + '</div><div class="p-opts">' + opt("p-del", TRASH, PS.del, PS.delS, " del") + "</div>"
+        : '<div class="p-h">' + esc(PS.h) + '</div><div class="p-p">' + esc(fmt(PS.p, { w: weatherLine() })) + '</div><div class="p-opts">' +
+          opt("p-o-cam", CAM, PS.cam, PS.camS) + opt("p-o-lib", IMG, PS.lib, PS.libS) + "</div>");
+    $("f-close").onclick = closeFilter;
+    if (mine) $("p-del").onclick = function () { store("wx-posts", (load("wx-posts") || []).filter(function (q) { return q.id !== mine.id; })); closeFilter(); repaintHome(); };
+    else { $("p-o-cam").onclick = function () { $("p-cam").click(); }; $("p-o-lib").onclick = function () { $("p-lib").click(); }; }
+    $("fshade").hidden = false; $("fsheet").hidden = false; void $("fsheet").offsetWidth; $("fsheet").classList.add("open");
+  }
+  function repaintHome() { if (lastView) paintHome(lastView, load("wx-profile") || {}); }
+  var pDraft = null, pPos = { x: .5, y: .5 };
+  function pFile(e) {
+    var f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+    var url = URL.createObjectURL(f), img = new Image();
+    img.onload = function () {
+      var s = Math.min(1, 1600 / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+      cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+      pDraft = { w: cv.width, h: cv.height, src: cv.toDataURL("image/jpeg", .88) }; pPos = { x: .5, y: .5 };
+      closeFilter(); openEditor();
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); };
+    img.src = url;
+  }
+  function pPlace() {
+    var box = $("pe-prev"), im = $("pe-img"); if (!box || !pDraft) return;
+    var bw = box.clientWidth, bh = box.clientHeight, sc = Math.max(bw / pDraft.w, bh / pDraft.h), w = pDraft.w * sc, h = pDraft.h * sc;
+    im.style.width = w + "px"; im.style.height = h + "px"; im.style.left = (-(w - bw) * pPos.x) + "px"; im.style.top = (-(h - bh) * pPos.y) + "px";
+  }
+  function openEditor() {
+    var prof = load("wx-profile") || {}, st = STYLES.indexOf(prof.style) >= 0 ? prof.style : STYLES[1], S = shareCtx || {};
+    var seg = function (id, keys, on, names) { return '<div class="f-seg" id="' + id + '">' + keys.map(function (x) { return '<button type="button" data-v="' + x + '" class="' + (x === on ? "on" : "") + '">' + esc(names(x)) + "</button>"; }).join("") + "</div>"; };
+    $("pe").innerHTML = '<div class="pe-top"><button type="button" class="x" id="pe-x" aria-label="Close">×</button><button type="button" id="pe-swap">' + esc(PS.swap) + "</button></div>" +
+      '<div class="pe-body"><div class="pe-prev" id="pe-prev"><img id="pe-img" alt="" src="' + pDraft.src + '"><span>' + esc(PS.drag) + "</span></div>" +
+      '<div class="pe-chips">' + (S.city ? "<span>" + esc(S.city) + "</span>" : "") + (S.cond ? "<span>" + esc(S.cond + " " + S.t + "°") + "</span>" : "") +
+      (S.bandName ? '<span><i style="background:' + S.band + '"></i>' + esc(S.bandName + " " + S.f + "°") + "</span>" : "") + "</div>" +
+      '<div class="pe-k">' + esc(PS.style) + "</div>" + seg("pe-style", STYLES, st, function (x) { return STYLE_NAME[x]; }) +
+      '<div class="pe-k">' + esc(PS.felt) + "</div>" + seg("pe-felt", ["cold", "ok", "hot"], "ok", function (x) { return PS[x]; }) +
+      '<div class="pe-k">' + esc(PS.cap) + '</div><textarea id="pe-cap" rows="2" maxlength="60" placeholder="' + esc(PS.ph) + '"></textarea>' +
+      '<button type="button" class="pe-go" id="pe-go">' + esc(PS.go) + '</button><div class="pe-fine">' + esc(PS.fine) + "</div></div>";
+    $("pe").hidden = false; requestAnimationFrame(pPlace);
+    $("pe-x").onclick = function () { $("pe").hidden = true; pDraft = null; };
+    $("pe-swap").onclick = function () { $("p-lib").click(); };
+    ["pe-style", "pe-felt"].forEach(function (id) { $(id).onclick = function (e) { var b = e.target.closest("button"); if (!b) return; [].forEach.call(this.children, function (x) { x.classList.toggle("on", x === b); }); }; });
+    var box = $("pe-prev"), st0 = null;
+    box.onpointerdown = function (e) { st0 = { x: e.clientX, y: e.clientY, px: pPos.x, py: pPos.y }; box.setPointerCapture(e.pointerId); };
+    box.onpointermove = function (e) {
+      if (!st0) return; var bw = box.clientWidth, bh = box.clientHeight, sc = Math.max(bw / pDraft.w, bh / pDraft.h), ox = pDraft.w * sc - bw, oy = pDraft.h * sc - bh;
+      if (ox > 1) pPos.x = Math.max(0, Math.min(1, st0.px - (e.clientX - st0.x) / ox));
+      if (oy > 1) pPos.y = Math.max(0, Math.min(1, st0.py - (e.clientY - st0.y) / oy));
+      pPlace();
+    };
+    box.onpointerup = box.onpointercancel = function () { st0 = null; };
+    $("pe-go").onclick = pSave;
+  }
+  function pSave() {
+    var cw = 720, ch = 1080, cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
+    var sc = Math.max(cw / pDraft.w, ch / pDraft.h), w = pDraft.w * sc, h = pDraft.h * sc, im = new Image(), S = shareCtx || {};
+    im.onload = function () {
+      cv.getContext("2d").drawImage(im, -(w - cw) * pPos.x, -(h - ch) * pPos.y, w, h);
+      var q = { id: Date.now().toString(36), day: dayKey(), at: Date.now(), img: cv.toDataURL("image/jpeg", .8),
+        style: $("pe-style").querySelector(".on").dataset.v, felt: $("pe-felt").querySelector(".on").dataset.v,
+        cap: $("pe-cap").value.trim().slice(0, 60), city: S.city || "", f: S.f != null ? S.f : null };
+      var all = postsToday(); all.unshift(q); all = all.slice(0, 6);
+      try { localStorage.setItem("wx-posts", JSON.stringify(all)); } catch (err) { pToast(PS.full); return; }
+      $("pe").hidden = true; pDraft = null; repaintHome(); pToast(PS.done);
+      if (!$("hl").hidden) $("hl").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    im.src = pDraft.src;
+  }
+  $("fab").addEventListener("click", function () { openPost(); });
+  $("fab").setAttribute("aria-label", PS.add);
+  $("p-cam").addEventListener("change", pFile);
+  $("p-lib").addEventListener("change", pFile);
   // the look filter (b251, from the 1.0 filter, b231): audience women / men / kids and the clothing style, saved on tap
   function paintFilter() {
     var prof = load("wx-profile") || {}, g = prof.gender === "m" || prof.gender === "k" ? prof.gender : "f";
@@ -1948,7 +2170,7 @@
   function shLoad(src) {
     return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; });
   }
-  function shFront() { return homeLooks.length ? homeLooks[hlShown >= 0 ? hlShown : 0] : null; }
+  function shFront() { var it = hlItems[hlShown >= 0 ? hlShown : 0]; return it && it.e ? it.e : homeLooks[0] || null; }
   // the home art as a picture: the live svg, sized, with its CSS colour variable resolved
   function shArt(px) {
     var svg = $("art").querySelector("svg"); if (!svg) return Promise.resolve(null);
