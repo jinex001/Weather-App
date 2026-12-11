@@ -1422,7 +1422,7 @@
 
   // Shown in the status line so it is easy to tell whether the phone runs the latest version
   var VERSION = "0.5";
-  var BUILD = "b267";
+  var BUILD = "b268";
 
   // ── Today's Look: outfit sheet behind the feels-like block ──
   // Profile (gender f/m/x, age u35/35/60, style run/street/minimal, baby y/n) lives only in localStorage.
@@ -2335,6 +2335,19 @@
       x.font = "216px Anton"; var nt = String(S.t), nm = x.measureText(nt), top = y - nm.actualBoundingBoxAscent;
       shText(x, nt, L, y);
       x.font = "138px Anton"; var dm = x.measureText("°"); shText(x, "°", L + nm.width + 6, top + dm.actualBoundingBoxAscent);
+      // b268: on snow days the same thin snow cap as the home number (snowCap), pale blue so it reads on the white
+      // digits; no shadow of its own (it would smudge grey onto the digit under it)
+      if (S.snow && window.Path2D) {
+        x.fillStyle = "#DCE6F0";
+        x.font = "216px Anton";
+        for (var si = 0; si < nt.length; si++) {
+          var sx = L + x.measureText(nt.slice(0, si)).width;
+          x.fill(new Path2D(snowCap(nt[si], "216px Anton", 216, sx, y, 9, si + 3)));
+        }
+        x.font = "138px Anton";
+        x.fill(new Path2D(snowCap("°", "138px Anton", 138, L + nm.width + 6, top + dm.actualBoundingBoxAscent, 7, 9)));
+        x.fillStyle = "#FFFFFF";
+      }
       x.font = "700 50px Poppins"; shText(x, String(S.cond).toUpperCase(), L + nm.width + dm.width + 18, y);
       // art centred over the digits, as wide as the number is tall in the home's 1:1 ratio
       if (art) {
@@ -2660,7 +2673,7 @@
     $("feels-n").innerHTML = f + '<span class="deg">°</span>';
     $("feels-b").textContent = band[2][LANG];
     $("feels-l").textContent = T.feelsL;
-    shareCtx = { bg: bgHex, band: BAND_COLOR[band[1]], bandName: band[2][LANG], f: f, t: t, cond: condLabel(cur.weather_code, isDay), city: place.gps && !place.name ? "" : placeName(place), now: nowLocal }; gpsName();
+    shareCtx = { bg: bgHex, band: BAND_COLOR[band[1]], bandName: band[2][LANG], f: f, t: t, cond: condLabel(cur.weather_code, isDay), city: place.gps && !place.name ? "" : placeName(place), now: nowLocal, snow: isSnow(cur.weather_code) }; gpsName();
     $("feels").style.setProperty("--badge", readableOn(BAND_COLOR[band[1]], bgHex, 1.5));
     playPerson();
 
