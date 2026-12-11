@@ -78,6 +78,8 @@
   .app { position: relative; }
   .rfx { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 1; }
   .rfx svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  .sf-cap { opacity: 0; animation: sf-cap 2s ease-out forwards; }
+  @keyframes sf-cap { to { opacity: 1; } }
   /* showers (b194): rain for half of each 3.2s, then the sun comes out from behind the cloud until the next burst */
   .sh-rain, .rfx svg.rf-burst { animation: sh-rain 3.2s step-end infinite; }
   @keyframes sh-rain { 0% { visibility: visible; } 50% { visibility: hidden; } }
@@ -1214,6 +1216,68 @@
     if (splashBurst) svgArt.querySelectorAll(".sh-rain, .sh-out").forEach(function (el) { el.style.animation = "none"; void el.getBoundingClientRect(); el.style.animation = ""; });
   }
 
+  // Snow on the big number (b267, user picked mockup A): a thin cap of snow settles on the top of every glyph, following
+  // its outline (sampled from the glyph drawn on a canvas) and thinning out on steep sides; it builds up in three
+  // layers (2 → 4 → 6 px) over about 10 s while crystals fall from under the cloud onto the number. Day cap white,
+  // night cap pale blue (#DCE6F0) so it still reads on the cream digits. Rebuilt after every paint and resize; with
+  // reduced motion only the finished cap is shown.
+  var snowNight = null;
+  function snowCap(ch, font, fs, l, base, h, seed) {
+    var W = Math.ceil(fs * 1.2), H = Math.ceil(fs * 1.3), c = document.createElement("canvas"); c.width = W; c.height = H;
+    var g = c.getContext("2d"); g.font = font;
+    var m = g.measureText(ch), ox = Math.max(0, m.actualBoundingBoxLeft) + 2, by = Math.ceil(m.actualBoundingBoxAscent) + 20;
+    g.fillText(ch, ox, by);
+    var d = g.getImageData(0, 0, W, H).data, top = [], xs = [];
+    for (var x = 0; x < W; x++) { top[x] = null; for (var y = 0; y < H; y++) if (d[(y * W + x) * 4 + 3] > 128) { top[x] = y; xs.push(x); break; } }
+    if (!xs.length) return "";
+    var x0 = xs[0], x1 = xs[xs.length - 1], up = [], dn = [], dx = l - ox, dy = base - by;
+    for (x = x0; x <= x1; x += 2) {
+      var t = top[x]; if (t == null) continue;
+      var a = top[Math.max(x0, x - 6)], b = top[Math.min(x1, x + 6)], sl = Math.abs((b == null ? t : b) - (a == null ? t : a)) / 12;
+      var k = Math.max(0, Math.min(1, (.85 - sl) / .5)), bump = k * h * (.75 + .3 * Math.sin(seed * 3.1 + x * .21) + .15 * Math.sin(x * .09 + seed));
+      up.push([x, t - bump]); dn.push([x, t + k]);
+    }
+    return "M" + up.concat(dn.reverse()).map(function (q) { return (q[0] + dx).toFixed(1) + " " + (q[1] + dy).toFixed(1); }).join("L") + "Z";
+  }
+  function snowFx(night) {
+    if (night !== undefined) snowNight = night;
+    var old = document.getElementById("sfx"); if (old) old.remove();
+    if (snowNight === null) return;
+    var art = $("art"), t = $("temp"), app = t.closest(".app"); if (!app) return;
+    var pr = app.getBoundingClientRect(), ar = art.getBoundingClientRect(), cv = document.createElement("canvas").getContext("2d");
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches, layers = ["", "", ""], boxes = [], n = 0;
+    (function walk(nd) {
+      if (nd.nodeType !== 3) { nd.childNodes.forEach(walk); return; }
+      var fs = parseFloat(getComputedStyle(nd.parentNode).fontSize), font = fs + "px Anton"; cv.font = font;
+      for (var i = 0; i < nd.data.length; i++) {
+        if (!nd.data[i].trim()) continue;
+        var rg = document.createRange(); rg.setStart(nd, i); rg.setEnd(nd, i + 1);
+        var rc = rg.getBoundingClientRect(), m = cv.measureText(nd.data[i]);
+        var base = rc.top + m.fontBoundingBoxAscent * rc.height / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) - pr.top, l = rc.left - pr.left;
+        [2, 4, 6].forEach(function (h, j) { layers[j] += '<path d="' + snowCap(nd.data[i], font, fs, l, base, h, n + 3) + '"/>'; });
+        boxes.push({ l: l + Math.max(0, -m.actualBoundingBoxLeft) + 6, r: l + m.actualBoundingBoxRight - 6, top: base - m.actualBoundingBoxAscent });
+        n++;
+      }
+    })(t);
+    if (!n) return;
+    var cap = Math.min.apply(null, boxes.map(function (b) { return b.top; })), svg = "", css = "";
+    svg += '<g fill="' + (snowNight ? "#DCE6F0" : "#FFFFFF") + '">' + (still ? '<g>' + layers[2] + "</g>" :
+      layers.map(function (p, j) { return '<g class="sf-cap" style="animation-delay:' + (j * 4) + 's">' + p + "</g>"; }).join("")) + "</g>";
+    if (!still) {
+      var ox = ar.left - pr.left + ar.width / 2 - 120, oy = ar.top - pr.top;
+      svg += '<g stroke="' + (snowNight ? "#E6ECF2" : "#5C7A99") + '" stroke-width="2" stroke-linecap="round" fill="none">';
+      [[70, 0], [108, 1.4], [146, .6], [184, 2.1], [90, 2.8], [128, 3.5]].forEach(function (q, k) {
+        var x = ox + q[0], y0 = oy + 140, hit = boxes.filter(function (b) { return x >= b.l && x <= b.r; })[0], fall = Math.round((hit ? hit.top - 4 : cap - 8) - y0);
+        css += "@keyframes sf" + k + "{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}50%{transform:translate(5px," + Math.round(fall * .5) + "px)}88%{opacity:1}100%{opacity:0;transform:translate(-2px," + fall + "px)}}";
+        svg += '<path style="animation:sf' + k + " 4.2s linear " + q[1] + 's infinite" d="' + crystal(x, y0, 5) + '"/>';
+      });
+      svg += "</g>";
+    }
+    var fx = document.createElement("div"); fx.id = "sfx"; fx.className = "rfx";
+    fx.innerHTML = "<style>" + css + "</style><svg width=\"100%\" height=\"" + Math.ceil(cap + 30) + "\">" + svg + "</svg>";
+    app.appendChild(fx);
+  }
+
   // Fog: a cloud (day: with a sliver of sun behind it) dissolving into horizontal bands that slowly sway
   function fogArt(top, back, front, band) {
     var b = [[54, 196, 100, 0], [26, 150, 120, -2.5], [172, 214, 120, -2.5], [62, 222, 140, -5], [36, 128, 160, -1]];
@@ -1358,7 +1422,7 @@
 
   // Shown in the status line so it is easy to tell whether the phone runs the latest version
   var VERSION = "0.5";
-  var BUILD = "b266";
+  var BUILD = "b267";
 
   // ── Today's Look: outfit sheet behind the feels-like block ──
   // Profile (gender f/m/x, age u35/35/60, style run/street/minimal, baby y/n) lives only in localStorage.
@@ -2418,8 +2482,8 @@
     prof[b.parentNode.dataset.k] = b.dataset.v; store("wx-profile", prof);
     paintFilter(); paintPeek();
   });
-  addEventListener("resize", function () { hlStack(); rainFx(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { hlShown = -1; hlStack(); rainFx(); });
+  addEventListener("resize", function () { hlStack(); rainFx(); snowFx(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { hlShown = -1; hlStack(); rainFx(); snowFx(); });
 
   function openLook(dayView) {
     sheetView = dayView && dayView.mast ? dayView : null;
@@ -2587,6 +2651,7 @@
     tempEl.innerHTML = String(t) + '<span class="deg">°</span>';
     tempEl.classList.toggle("long", String(t).length >= 3);
     rainFx(rainArt ? rainLevel(rc) : null, isShower(rc));
+    snowFx(isSnow(rc) ? !isDay : null);
     $("cond").textContent = condLabel(cur.weather_code, isDay);
     $("sub").textContent = fmt(T.sub, { h: r(Math.max(D.temperature_2m_max[0], cur.temperature_2m)), l: r(Math.min(D.temperature_2m_min[0], cur.temperature_2m)), w: r(cur.wind_speed_10m || 0) });
 
@@ -2933,7 +2998,7 @@
   function dayIcon(c) {
     var o = '<svg class="dc-ic" viewBox="0 0 76 60" aria-hidden="true">', cl = '<path d="' + DC_CL + '" fill="#958E81" transform="translate(4 -6)"/>';
     if (isSnow(c)) return o + '<g class="dc-flake" stroke="#5C7A99" stroke-width="1.6" stroke-linecap="round" fill="none">' + [[26, 0], [40, .9], [54, 1.8]].map(function (d) {
-      return '<path style="animation-delay:' + d[1] + 's" d="' + crystal(d[0], 44, 4.4) + '"/>'; }).join("") + "</g>' + cl + "</svg>";
+      return '<path style="animation-delay:' + d[1] + 's" d="' + crystal(d[0], 44, 4.4) + '"/>'; }).join("") + "</g>" + cl + "</svg>";
     if (isDrizzle(c)) return o + '<g class="dc-drop" stroke="#4F5D6B" stroke-width="1.6" stroke-linecap="round"><path d="M22 44l-1.5 4"/>' +
       '<path d="M31 49l-1.5 4" style="animation-delay:.5s"/><path d="M40 44l-1.5 4" style="animation-delay:1s"/><path d="M49 49l-1.5 4" style="animation-delay:.25s"/>' +
       '<path d="M58 44l-1.5 4" style="animation-delay:.75s"/></g>' + cl + "</svg>";
