@@ -1227,10 +1227,24 @@
   ART.fog = fogArt("", "var(--oc-back)", "#EDE8DF", "#EDE8DF");
   ART.fogNight = fogArt(MOON_SMALL, "", "#4A5666", "#5D6979");
   function isFog(c) { return c === 45 || c === 48; }
+  // b265: snowflakes are six-armed crystals with a V at each arm's tip (user picked mockup B), five of them, larger
+  // than the old dots so they still read when the art is shrunk for the 24-hour row
+  function crystal(x, y, a) {
+    var s = "";
+    for (var k = 0; k < 3; k++) {
+      var t = k * Math.PI / 3 + Math.PI / 2, dx = Math.cos(t) * a, dy = Math.sin(t) * a;
+      s += "M" + (x - dx).toFixed(1) + " " + (y - dy).toFixed(1) + "L" + (x + dx).toFixed(1) + " " + (y + dy).toFixed(1);
+      [1, -1].forEach(function (sg) {
+        var ex = x + sg * dx * .62, ey = y + sg * dy * .62, b = a * .34;
+        [.7, -.7].forEach(function (o) { var tt = t + (sg > 0 ? Math.PI : 0) + o; s += "M" + ex.toFixed(1) + " " + ey.toFixed(1) + "l" + (Math.cos(tt) * b).toFixed(1) + " " + (Math.sin(tt) * b).toFixed(1); });
+      });
+    }
+    return s;
+  }
   function snowArt(flake) {
-    var f = [[64, 132, 5, 0], [100, 134, 5, 1.2], [136, 130, 5, .5], [172, 132, 5, 1.8], [82, 130, 3.5, 2.4], [154, 134, 3.5, .9], [118, 128, 2.5, 1.5]];
-    return '<svg viewBox="0 0 240 170"><g fill="' + flake + '">' + f.map(function (d) {
-      return '<circle class="art-flake" style="animation-delay:' + d[3] + 's" cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '"/>';
+    var f = [[66, 134, 10, 0], [104, 140, 8, 1.2], [140, 132, 10, .5], [176, 140, 8, 1.8], [122, 152, 6, 2.4]];
+    return '<svg viewBox="0 0 240 170"><g stroke="' + flake + '" stroke-width="2.8" stroke-linecap="round" fill="none">' + f.map(function (d) {
+      return '<path class="art-flake" style="animation-delay:' + d[3] + 's" d="' + crystal(d[0], d[1], d[2]) + '"/>';
     }).join("") + '</g><path d="M44 112h132a30 30 0 0 0 0-60 46 46 0 0 0-88 10 26 26 0 0 0-44 50z" fill="#BCC8D4"/></svg>';
   }
   // b260: thunderstorm (95–99) = the rain art plus a yellow bolt coming out from under the front cloud; it flashes twice
@@ -1344,7 +1358,7 @@
 
   // Shown in the status line so it is easy to tell whether the phone runs the latest version
   var VERSION = "0.5";
-  var BUILD = "b264";
+  var BUILD = "b265";
 
   // ── Today's Look: outfit sheet behind the feels-like block ──
   // Profile (gender f/m/x, age u35/35/60, style run/street/minimal, baby y/n) lives only in localStorage.
